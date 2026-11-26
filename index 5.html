@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100d19">
+<title>VIPERR ADVENT</title>
+<style>
+:root{--bg:#100d19;--panel:#211633;--tile:#30233f;--line:#604775;--lav:#d7b9ff;--text:#f7f1ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#38234e 0,#100d19 55%);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+main{width:min(720px,100%);margin:auto;padding:20px 16px 40px}
+.hero,.question{background:linear-gradient(145deg,#2b1d3d,#191323);border:1px solid #59416f;border-radius:22px;padding:24px;box-shadow:0 15px 45px #0005}
+.kicker{text-align:center;color:#d9c2ff;letter-spacing:3px;font-size:11px}.brand{text-align:center;margin:10px 0 0;font-size:clamp(42px,10vw,64px);letter-spacing:8px}.advent{text-align:center;margin:0;color:var(--lav);font-size:clamp(30px,8vw,46px);letter-spacing:5px}
+.subtitle{text-align:center;color:#c9b9dc;margin:12px 0 18px}.snow{height:92px;border-radius:15px;background:linear-gradient(120deg,#5b397b88,#17101f),url('https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1200&q=80') center/cover;display:grid;place-items:center;font-size:40px}
+h2{text-align:center;font-size:18px;letter-spacing:2px;margin:22px 0 5px}.date{text-align:center;color:#bda9d2;font-size:11px;letter-spacing:2px}
+.progress{height:7px;background:#49375b;border-radius:9px;margin:18px 0 7px;overflow:hidden}.bar{height:100%;width:0;background:#c7a4f5;transition:width .25s}.count{text-align:center;color:#d8c8e8;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:20px 0}
+.day{aspect-ratio:1;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#3b2a4d,#251a33);color:white;font-size:clamp(20px,5vw,28px);font-weight:bold;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;box-shadow:0 5px 12px #0003}
+.day small{font-size:12px;color:#e5d6f5}.day:disabled{opacity:.42;cursor:not-allowed}.day.done{background:linear-gradient(145deg,#31503e,#20382c)}.day.active{outline:2px solid #e8ccff;outline-offset:2px;background:#76509d}
+.question{margin-top:20px}.tag{display:inline-block;background:#49305e;color:#e6d4ff;padding:6px 10px;border-radius:20px;font-size:11px;letter-spacing:1px}.question h3{color:#e1c9ff;margin:14px 0 8px}.prompt{line-height:1.5;color:#f5edff}.hint{font-size:12px;color:#bda9d2;line-height:1.5}
+input{width:100%;padding:14px;border:1px solid #705887;border-radius:11px;background:#130f1d;color:white;font-size:16px;margin:10px 0}
+button.submit{width:100%;padding:14px;border:0;border-radius:11px;background:#b994e8;color:#1b1027;font-weight:bold;font-size:15px;cursor:pointer}button.submit:disabled{opacity:.45}
+footer{text-align:center;color:#a995bd;font-size:11px;letter-spacing:2px;margin:25px 0 0}
+@media(min-width:600px){main{padding-top:35px}.grid{gap:12px}.hero{padding:30px}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+<div class="kicker">✦ WINTER SPECIAL ✦</div>
+<h1 class="brand">VIPERR</h1><p class="advent">ADVENT ❄</p>
+<p class="subtitle">Новогодний календарь для слушателей VIPERR</p>
+<div class="snow">❄ ✦ ❄</div>
+<h2>25 DAYS. 25 QUESTIONS.</h2>
+<p class="subtitle">Открывай новое окошко каждый день!</p>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="count" id="count">0 / 25 дней пройдено</div>
+</section>
+<h2>ADVENT CALENDAR</h2><div class="date">1 DECEMBER — 25 DECEMBER</div>
+<div class="grid" id="grid"></div>
+<section class="question" id="question">
+<span class="tag" id="daytag">DAY 1</span>
+<h3>🎁 Вопрос дня</h3>
+<p class="prompt" id="prompt">Здесь будет вопрос №1 о VIPERR.</p>
+<p class="hint">Добавь свой ответ. Когда настоящие вопросы и правильные ответы будут внесены, здесь можно включить автоматическую проверку.</p>
+<input id="answer" placeholder="Твой ответ..." autocomplete="off">
+<button class="submit" id="submit">Отметить день выполненным</button>
+<p class="hint" id="feedback" aria-live="polite"></p>
+</section>
+<footer>✦ MADE FOR VIPERR LISTENERS ✦</footer>
+</main>
+<script>
+const start = new Date(2026,11,1); // 1 декабря 2026
+const questions = Array.from({length:25},(_,i)=>`Здесь будет вопрос №${i+1} о VIPERR.`);
+const completed = new Set(JSON.parse(localStorage.getItem('viperrDone')||'[]'));
+let selected=1;
+function available(n){const now=new Date();const day=new Date(2026,11,n);return now>=day}
+function render(){
+ const grid=document.getElementById('grid');grid.innerHTML='';
+ for(let row=0;row<5;row++){
+  const nums=Array.from({length:5},(_,c)=>row%2===0?row*5+c+1:row*5+5-c);
+  nums.forEach(n=>{
+   const b=document.createElement('button');b.className='day'+(completed.has(n)?' done':'')+(selected===n?' active':'');
+   b.innerHTML=`${n}<small>${completed.has(n)?'✓':available(n)?'❄':'🔒'}</small>`;
+   b.disabled=!available(n);b.addEventListener('click',()=>selectDay(n));grid.appendChild(b);
+  });
+ }
+ document.getElementById('bar').style.width=(completed.size/25*100)+'%';
+ document.getElementById('count').textContent=`${completed.size} / 25 дней пройдено`;
+}
+function selectDay(n){selected=n;document.getElementById('daytag').textContent='DAY '+n;document.getElementById('prompt').textContent=questions[n-1];document.getElementById('answer').value='';document.getElementById('feedback').textContent='';document.getElementById('submit').disabled=completed.has(n);render()}
+document.getElementById('submit').addEventListener('click',()=>{
+ const a=document.getElementById('answer').value.trim();
+ if(!a){document.getElementById('feedback').textContent='Сначала напиши ответ.';return}
+ completed.add(selected);localStorage.setItem('viperrDone',JSON.stringify([...completed]));
+ document.getElementById('feedback').textContent='День отмечен выполненным! 💜';render();
+});
+selectDay(1);
+</script>
+</body></html>
