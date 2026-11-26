@@ -1,0 +1,263 @@
+
+
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>VIPERR ADVENT</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+
+ margin:0;padding:20px;
+
+ background:#130d20;color:white;
+
+ font-family:Arial,sans-serif;text-align:center;
+
+}
+
+h1{font-size:48px;letter-spacing:8px;margin:20px 0 0}
+
+h2{color:#dfc4ff;letter-spacing:4px}
+
+p{color:#c7b4d9}
+
+.calendar{
+
+ max-width:500px;margin:25px auto;
+
+ display:grid;grid-template-columns:repeat(5,1fr);gap:10px;
+
+}
+
+.day{
+
+ aspect-ratio:1;border:1px solid #765596;
+
+ border-radius:13px;background:#332342;
+
+ color:white;font-size:25px;cursor:pointer;
+
+}
+
+.day:disabled{opacity:.35}
+
+.day.done{background:#31503e}
+
+.day.active{background:#8155a8}
+
+.quiz{
+
+ max-width:500px;margin:25px auto;
+
+ padding:22px;background:#211630;border-radius:20px;
+
+}
+
+.choice{
+
+ display:block;width:100%;padding:14px;margin:9px 0;
+
+ background:#332342;border:1px solid #765596;
+
+ color:white;border-radius:10px;text-align:left;
+
+ font-size:15px;
+
+}
+
+.choice.correct{background:#245239}
+
+.choice.wrong{background:#642d42}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>VIPERR</h1>
+
+<h2>ADVENT ❄</h2>
+
+<p>Новогодний календарь для слушателей VIPERR 💜</p>
+
+<h2>25 DAYS · 25 QUESTIONS</h2>
+
+<div id="progress"></div>
+
+<div class="calendar" id="calendar"></div>
+
+<div class="quiz">
+
+<h2 id="day">DAY 1 🎁</h2>
+
+<p id="question"></p>
+
+<div id="answers"></div>
+
+<p id="result"></p>
+
+</div>
+
+<p>✦ MERRY CHRISTMAS ✦</p>
+
+<script>
+
+const questions=[
+
+["Кто входит в дуэт VIPERR?",["Kai Angel и 9mice","Morgenshtern и Soda Luv","Aarne и Егор Крид"],0],
+
+["Как называется первый совместный альбом дуэта?",["HEAVY METAL","ORPHEUS","GOD SYSTEM"],0],
+
+["Как называется сингл дуэта 2022 года?",["TRIVIAL","SPRAY","HELL"],0],
+
+["Кто выпустил альбом ORPHEUS?",["Kai Angel","9mice","Оба"],1],
+
+["Как называется альбом Kai Angel 2023 года?",["FAKE LOVE","9mm","ORPHEUS"],0],
+
+["Как называется альбом 9mice 2023 года?",["CHAINSAW","GOD SYSTEM","FAKE LOVE"],0],
+
+["В каком году вышел HEAVY METAL?",["2021","2023","2025"],1],
+
+["Как называется альбом Kai Angel 2023 года?",["ANGEL MAY CRY","SOLOIST","9mm"],0],
+
+["Кто выпустил GOD SYSTEM?",["9mice","Kai Angel","Оба"],1],
+
+["Как называется альбом 9mice 2025 года?",["9mm","FAKE LOVE","HEAVY METAL"],0],
+
+["Как называется альбом Kai Angel 2025 года?",["damage","ORPHEUS","CHAINSAW"],0],
+
+["Как называется релиз 9mice 2025 года?",["u+me / stranger","SOLOIST","GOD SYSTEM"],0],
+
+["Кто входит в VIPERR?",["Kai Angel и 9mice","Kai Angel и Aarne","9mice и ANIKV"],0],
+
+["Как называется альбом Kai Angel?",["FAKE LOVE","ORPHEUS","9mm"],0],
+
+["Как называется альбом 9mice?",["CHAINSAW","damage","GOD SYSTEM"],0],
+
+["Кто выпустил SOLOIST?",["Kai Angel","9mice","Оба"],1],
+
+["Как называется совместный альбом 2024 года?",["Heavy Metal 2","ORPHEUS","9mm"],0],
+
+["Как называется совместный трек с ANIKV?",["БЕГИ ОТ МЕНЯ","HELL","SPRAY"],0],
+
+["Как называется трек с участием Егора Крида?",["HELL","TRIVIAL","SOLOIST"],0],
+
+["Как называется совместный трек декабря 2023 года?",["STAY WITH ME","damage","CHAINSAW"],0],
+
+["Кто выпустил ASPHALT?",["Kai Angel","9mice","Оба"],1],
+
+["Кто выпустил ANGEL MAY CRY?",["Kai Angel","9mice","Оба"],0],
+
+["Сколько участников в дуэте VIPERR?",["2","3","4"],0],
+
+["Как называется совместный сингл Aarne, Kai Angel и 9mice?",["SPRAY","ORPHEUS","9mm"],0],
+
+["Как называется их первый совместный альбом?",["HEAVY METAL","Heavy Metal 2","GOD SYSTEM"],0]
+
+];
+
+let done=JSON.parse(localStorage.getItem("viperrDone")||"[]");
+
+let selected=1;
+
+function unlocked(n){return new Date()>=new Date(2026,11,n)}
+
+function draw(){
+
+ let g=document.getElementById("calendar");g.innerHTML="";
+
+ for(let r=0;r<5;r++)for(let c=0;c<5;c++){
+
+ let n=r%2===0?r*5+c+1:r*5+5-c;
+
+ let b=document.createElement("button");
+
+ b.className="day"+(done.includes(n)?" done":"")+(n===selected?" active":"");
+
+ b.textContent=n+(done.includes(n)?" ✓":"");
+
+ b.disabled=!unlocked(n);
+
+ b.onclick=()=>openDay(n);g.appendChild(b);
+
+ }
+
+ document.getElementById("progress").textContent=done.length+" / 25 пройдено";
+
+}
+
+function openDay(n){
+
+ selected=n;let q=questions[n-1];
+
+ document.getElementById("day").textContent="DAY "+n+" 🎁";
+
+ document.getElementById("question").textContent=q[0];
+
+ document.getElementById("result").textContent="";
+
+ let a=document.getElementById("answers");a.innerHTML="";
+
+ q[1].forEach((v,i)=>{
+
+ let b=document.createElement("button");b.className="choice";
+
+ b.textContent=["A. ","B. ","C. "][i]+v;
+
+ b.disabled=done.includes(n);
+
+ b.onclick=()=>answer(i,q);a.appendChild(b);
+
+ });
+
+ draw();
+
+}
+
+function answer(i,q){
+
+ let buttons=document.querySelectorAll(".choice");
+
+ buttons.forEach((b,j)=>{
+
+ b.disabled=true;
+
+ if(j===q[2])b.classList.add("correct");
+
+ else if(j===i)b.classList.add("wrong");
+
+ });
+
+ if(i===q[2]){
+
+ if(!done.includes(selected))done.push(selected);
+
+ localStorage.setItem("viperrDone",JSON.stringify(done));
+
+ document.getElementById("result").textContent="Правильно! 💜";
+
+ }else document.getElementById("result").textContent="Попробуй ещё раз в следующий раз!";
+
+ draw();
+
+}
+
+openDay(1);
+
+</script>
+
+</body>
+
+</html>
