@@ -1,0 +1,233 @@
+
+
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>VIPERR ADVENT</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+
+ margin:0;padding:20px;
+
+ background:#100d19;color:white;
+
+ font-family:Arial,sans-serif;
+
+ text-align:center;
+
+}
+
+h1{font-size:45px;letter-spacing:7px;margin:20px 0 0}
+
+h2{color:#d7b9ff;letter-spacing:5px}
+
+p{color:#c9b9dc}
+
+.calendar{
+
+ max-width:500px;margin:30px auto;
+
+ display:grid;grid-template-columns:repeat(5,1fr);
+
+ gap:10px;
+
+}
+
+.day{
+
+ aspect-ratio:1;border:1px solid #80619c;
+
+ border-radius:13px;
+
+ background:#30233f;color:white;
+
+ font-size:25px;font-weight:bold;
+
+ cursor:pointer;
+
+}
+
+.day:disabled{opacity:.35}
+
+.day.done{background:#31503e}
+
+.day.active{background:#8155a8}
+
+.question{
+
+ max-width:500px;margin:25px auto;
+
+ padding:25px;background:#211633;
+
+ border-radius:20px;
+
+}
+
+input{
+
+ width:100%;padding:14px;
+
+ border-radius:10px;border:1px solid #80619c;
+
+ background:#100d19;color:white;
+
+ margin:12px 0;
+
+}
+
+button.submit{
+
+ background:#c7a4f5;color:#211633;
+
+ border:0;border-radius:10px;
+
+ padding:14px;width:100%;font-weight:bold;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>VIPERR</h1>
+
+<h2>ADVENT ❄</h2>
+
+<p>25 DAYS. 25 QUESTIONS.</p>
+
+<p>Новогодний календарь для слушателей VIPERR 💜</p>
+
+<h2>ADVENT CALENDAR</h2>
+
+<p>1 DECEMBER — 25 DECEMBER</p>
+
+<div class="calendar" id="calendar"></div>
+
+<div class="question">
+
+<h2 id="day">DAY 1 🎁</h2>
+
+<p id="question">Здесь будет вопрос о VIPERR</p>
+
+<input id="answer" placeholder="Твой ответ...">
+
+<button class="submit" onclick="complete()">Отправить ответ</button>
+
+<p id="result"></p>
+
+</div>
+
+<p>✦ MERRY CHRISTMAS ✦</p>
+
+<script>
+
+let selected=1;
+
+let completed=JSON.parse(localStorage.getItem("viperrDone")||"[]");
+
+const questions=Array.from({length:25},(_,i)=>
+
+`Здесь будет вопрос №${i+1} о VIPERR`
+
+);
+
+function isUnlocked(n){
+
+ const now=new Date();
+
+ const date=new Date(2026,11,n);
+
+ return now>=date;
+
+}
+
+function draw(){
+
+ const calendar=document.getElementById("calendar");
+
+ calendar.innerHTML="";
+
+ for(let r=0;r<5;r++){
+
+  for(let c=0;c<5;c++){
+
+   let n=r%2===0?r*5+c+1:r*5+5-c;
+
+   let b=document.createElement("button");
+
+   b.className="day";
+
+   b.textContent=n;
+
+   if(completed.includes(n))b.classList.add("done");
+
+   if(n===selected)b.classList.add("active");
+
+   b.disabled=!isUnlocked(n);
+
+   b.onclick=()=>openDay(n);
+
+   calendar.appendChild(b);
+
+  }
+
+ }
+
+}
+
+function openDay(n){
+
+ selected=n;
+
+ document.getElementById("day").textContent="DAY "+n+" 🎁";
+
+ document.getElementById("question").textContent=questions[n-1];
+
+ document.getElementById("answer").value="";
+
+ document.getElementById("result").textContent="";
+
+ draw();
+
+}
+
+function complete(){
+
+ let a=document.getElementById("answer").value.trim();
+
+ if(!a){alert("Напиши ответ!");return;}
+
+ if(!completed.includes(selected)){
+
+  completed.push(selected);
+
+  localStorage.setItem("viperrDone",JSON.stringify(completed));
+
+ }
+
+ document.getElementById("result").textContent="День пройден! 💜";
+
+ draw();
+
+}
+
+openDay(1);
+
+</script>
+
+</body>
+
+</html>
