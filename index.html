@@ -8,497 +8,157 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>VIPERR ADVENT | DARK EDITION</title>
+<title>VIPERR ADVENT</title>
 
 <style>
 
 *{box-sizing:border-box}
 
-body{
+body{margin:0;background:#100d13;color:#f1e8f1;font-family:Georgia,serif}
 
- margin:0;
+header{text-align:center;padding:20px 10px;background:linear-gradient(#17121b,#39283c)}
 
- min-height:100vh;
+h1{margin:0;color:#e0c3df;letter-spacing:3px;font-size:clamp(25px,5vw,43px);text-shadow:0 0 16px #a77aa8}
 
- padding:20px;
+header p{color:#c5afc7;letter-spacing:2px;font-size:12px}
 
- overflow-x:hidden;
+.stats{display:flex;justify-content:center;gap:22px;padding:12px;color:#e3c9df}
 
- background:
+.map-wrap{width:min(1100px,100%);margin:auto;padding:8px 10px 24px}
 
- radial-gradient(ellipse at top,#301447 0%,#130b1b 45%,#08070c 100%);
+.map{
 
- color:#fff;
+ position:relative;width:100%;aspect-ratio:707/405;
 
- font-family:Arial,sans-serif;
+ background:url("viperr-map.jpg") center/100% 100% no-repeat;
 
- text-align:center;
+ border:2px solid #6f536e;
 
-}
-
-body:before{
-
- content:"";
-
- position:fixed;
-
- inset:0;
-
- pointer-events:none;
-
- background:radial-gradient(circle at center,transparent 30%,#0008 100%);
-
- z-index:-1;
+ box-shadow:0 0 28px #5b3a5e;overflow:hidden
 
 }
 
-header{padding:30px 0 10px}
+.door{
 
-h1{
+ position:absolute;transform:translate(-50%,-50%);
 
- font-size:clamp(38px,10vw,65px);
+ width:7.1%;height:13%;border:1px solid #e8c9e8;
 
- letter-spacing:12px;
+ border-radius:35% 35% 12% 12%;
 
- margin:10px 0;
+ background:rgba(35,19,39,.14);
 
- text-shadow:0 0 15px #b64cff,0 0 40px #8627b5;
-
- animation:glow 3s infinite alternate;
+ color:transparent;cursor:pointer;padding:0
 
 }
 
-h2{
+.door:hover{background:rgba(202,144,202,.22);box-shadow:0 0 18px #e2b4e8}
 
- color:#d7a2ff;
+.door.done{background:rgba(135,191,151,.23);border-color:#b8e3c4}
 
- letter-spacing:4px;
+.door.extra{
 
-}
+ width:7%;height:13%;background:rgba(39,20,43,.94);
 
-p{color:#c8b7d4;line-height:1.6}
+ border:2px solid #b98db9;color:#f4dff3;
 
-@keyframes glow{
-
- from{text-shadow:0 0 10px #8a35bd}
-
- to{text-shadow:0 0 25px #c46aff,0 0 55px #8a35bd}
+ font-size:clamp(13px,2.4vw,25px)
 
 }
 
-.subtitle{
+.door.done::after{
 
- font-size:12px;
+ content:"✓";position:absolute;right:-5px;top:-8px;
 
- letter-spacing:4px;
+ color:#d9ffe2;background:#27402e;border-radius:50%;
 
- color:#a987bd;
-
-}
-
-.controls{
-
- display:flex;
-
- justify-content:center;
-
- flex-wrap:wrap;
-
- gap:10px;
-
- margin:20px auto;
+ font:bold 12px Arial;padding:3px
 
 }
 
-.control{
+.legend{text-align:center;color:#bba8bd;font-size:12px;padding:8px}
 
- background:#24152f;
+.modal{display:none;position:fixed;inset:0;z-index:10;background:#08060bef;overflow:auto;padding:14px}
 
- border:1px solid #8846aa;
+.panel{
 
- color:white;
+ max-width:650px;margin:18px auto;padding:22px;
 
- padding:12px 17px;
+ background:linear-gradient(145deg,#39283c,#17121b);
 
- border-radius:30px;
+ border:1px solid #b58bb2;border-radius:13px;
 
- cursor:pointer;
-
- transition:.3s;
+ box-shadow:0 0 28px #8c5c8b
 
 }
 
-.control:hover{
+.tag{color:#e6c8e3;font-size:11px;letter-spacing:2px}
 
- background:#74369a;
+h2{color:#f0d7ee}
 
- box-shadow:0 0 20px #a44ad5;
+h3{color:#d9b8d7;font-size:16px}
 
- transform:scale(1.05);
+.question{line-height:1.55}
 
-}
+.options label{
 
-.progress{
+ display:block;padding:11px;margin:8px 0;
 
- max-width:500px;
+ background:#211923;border:1px solid #715775;
 
- margin:20px auto;
-
- color:#d9b2f3;
-
- font-size:13px;
-
- letter-spacing:2px;
+ border-radius:7px;cursor:pointer
 
 }
 
-.progress-line{
+input{accent-color:#bd8abb}
 
- height:7px;
+textarea{
 
- background:#281932;
+ width:100%;min-height:130px;padding:12px;
 
- border-radius:20px;
+ background:#17121b;color:white;border:1px solid #987497;
 
- margin-top:10px;
-
- overflow:hidden;
+ border-radius:7px;font:15px Georgia
 
 }
 
-.progress-fill{
+.btn{
 
- height:100%;
+ background:#684767;border:1px solid #cba4c9;color:white;
 
- width:0%;
+ border-radius:20px;padding:11px 17px;margin:8px 7px 0 0;
 
- background:linear-gradient(90deg,#7525a0,#d18bff);
-
- transition:.5s;
-
- box-shadow:0 0 15px #c05cff;
+ cursor:pointer
 
 }
 
-.calendar{
+.btn.secondary{background:#241b28}
 
- max-width:500px;
+.result{padding:10px;margin-top:10px;background:#241b28;color:#ead8e8}
 
- margin:25px auto;
+.close{float:right;font-size:22px;background:none;border:0;color:white}
 
- display:grid;
-
- grid-template-columns:repeat(5,1fr);
-
- gap:10px;
-
-}
-
-.day{
-
- aspect-ratio:1;
-
- min-width:0;
-
- border:1px solid #75418e;
-
- border-radius:15px;
-
- background:linear-gradient(145deg,#382044,#170f20);
-
- color:white;
-
- font-size:clamp(18px,5vw,25px);
-
- cursor:pointer;
-
- box-shadow:0 5px 15px #0006;
-
- transition:transform .25s,background .25s,box-shadow .25s;
-
- animation:appear .5s both;
-
-}
-
-.day:hover{
-
- transform:translateY(-5px) scale(1.06);
-
- background:#59306e;
-
- box-shadow:0 0 22px #a34acb;
-
-}
-
-.day.active{
-
- background:linear-gradient(145deg,#a44bd1,#572078);
-
- box-shadow:0 0 20px #bd64e8;
-
-}
-
-.day.done{
-
- background:linear-gradient(145deg,#31533f,#192c24);
-
- border-color:#70bb88;
-
-}
-
-@keyframes appear{
-
- from{opacity:0;transform:translateY(15px)}
-
- to{opacity:1;transform:translateY(0)}
-
-}
-
-.quiz{
-
- max-width:500px;
-
- margin:30px auto;
-
- padding:25px 20px;
-
- background:linear-gradient(145deg,#25152f,#130d1c);
-
- border:1px solid #63367b;
-
- border-radius:22px;
-
- box-shadow:0 0 30px #0008,0 0 20px #64218b33;
-
- animation:appear .4s;
-
-}
-
-#question{
-
- font-size:18px;
-
- color:white;
-
- min-height:45px;
-
-}
-
-.choice{
-
- display:block;
-
- width:100%;
-
- padding:15px;
-
- margin:10px 0;
-
- background:#33213f;
-
- border:1px solid #80509b;
-
- color:white;
-
- border-radius:12px;
-
- text-align:left;
-
- font-size:15px;
-
- cursor:pointer;
-
- transition:.25s;
-
-}
-
-.choice:hover:not(:disabled){
-
- background:#70418b;
-
- transform:translateX(5px);
-
-}
-
-.choice.correct{
-
- background:#245239;
-
- border-color:#74d995;
-
-}
-
-.choice.wrong{
-
- background:#642d42;
-
- border-color:#ff779b;
-
-}
-
-.choice:disabled{cursor:default;opacity:.85}
-
-#result{
-
- min-height:25px;
-
- font-weight:bold;
-
- color:#e4b7ff;
-
-}
-
-.secret{
-
- max-width:500px;
-
- margin:20px auto;
-
- padding:20px;
-
- border:1px dashed #a85bd0;
-
- border-radius:18px;
-
- background:#21132c;
-
-}
-
-.secret button{
-
- background:linear-gradient(120deg,#67268b,#a64bca);
-
- border:0;
-
- border-radius:12px;
-
- padding:13px 20px;
-
- color:white;
-
- font-size:15px;
-
- cursor:pointer;
-
- box-shadow:0 0 20px #9635bc66;
-
-}
-
-.secret button:disabled{
-
- opacity:.35;
-
- cursor:not-allowed;
-
-}
-
-footer{
-
- margin:50px 0 20px;
-
- color:#896d9e;
-
- font-size:12px;
-
- letter-spacing:4px;
-
-}
+.small{color:#c3adc3;font-size:12px;line-height:1.5}
 
 .snow{
 
- position:fixed;
+ position:fixed;top:-20px;z-index:20;color:white;
 
- top:-15px;
-
- z-index:10;
-
- pointer-events:none;
-
- color:white;
-
- text-shadow:0 0 8px #fff,0 0 15px #c68cff;
-
- animation:fall linear forwards;
+ pointer-events:none;animation:fall linear forwards
 
 }
 
-@keyframes fall{
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 
- to{transform:translateY(110vh) rotate(360deg);opacity:0}
+@media(max-width:600px){
 
-}
+ .map-wrap{padding:5px 3px 18px}
 
-.modal{
+ .door{width:8%;height:15%}
 
- position:fixed;
+ .stats{gap:12px}
 
- inset:0;
-
- z-index:20;
-
- display:none;
-
- align-items:center;
-
- justify-content:center;
-
- padding:20px;
-
- background:#08050ddd;
-
-}
-
-.modal.show{display:flex}
-
-.modal-box{
-
- width:100%;
-
- max-width:360px;
-
- padding:30px 20px;
-
- background:linear-gradient(145deg,#3b2050,#140c1c);
-
- border:1px solid #b36bda;
-
- border-radius:22px;
-
- box-shadow:0 0 40px #9b42c9;
-
- animation:appear .4s;
-
-}
-
-.modal-box h2{font-size:25px}
-
-.close{
-
- margin-top:15px;
-
- padding:12px 25px;
-
- background:#713795;
-
- color:white;
-
- border:0;
-
- border-radius:12px;
-
- cursor:pointer;
-
-}
-
-@media(max-width:400px){
-
- body{padding:12px}
-
- .calendar{gap:7px}
-
- .day{border-radius:11px}
-
- .quiz{padding:20px 14px}
+ .panel{padding:16px}
 
 }
 
@@ -510,537 +170,376 @@ footer{
 
 <header>
 
- <div class="subtitle">WELCOME TO THE WORLD OF</div>
+<h1>VIPERR ADVENT</h1>
 
- <h1>VIPERR</h1>
-
- <h2>ADVENT ❄</h2>
-
- <p>25 DAYS · 25 QUESTIONS · ONE UNIVERSE</p>
-
- <div class="subtitle">DARK EDITION · 2026</div>
+<p>WINTER QUEST · KAI ANGEL · 9MICE</p>
 
 </header>
 
-<div class="controls">
+<div class="stats">
 
- <button class="control" id="musicButton" onclick="toggleMusic()">
+<span>ПРОЙДЕНО: <b id="progress">0</b>/25</span>
 
- ♫ Включить музыку
-
- </button>
-
- <button class="control" onclick="showSurprise()">
-
- ✦ Сюрприз
-
- </button>
+<span>БАЛЛЫ: <b id="score">0</b></span>
 
 </div>
 
-<div class="progress">
+<div class="map-wrap">
 
- <span id="progressText">0 / 25 COMPLETED</span>
+ <div class="map" id="map"></div>
 
- <div class="progress-line">
+ <div class="legend">
 
-  <div class="progress-fill" id="progressFill"></div>
+ Нажми на дверь, чтобы открыть испытание.
+
+ Новая дверь открывается в свой день декабря.
 
  </div>
 
 </div>
-
-<div class="calendar" id="calendar"></div>
-
-<div class="quiz">
-
- <h2 id="day">DAY 1 🎁</h2>
-
- <p id="question">Выбери окошко календаря</p>
-
- <div id="answers"></div>
-
- <p id="result"></p>
-
-</div>
-
-<div class="secret">
-
- <h2>✦ SECRET ROOM ✦</h2>
-
- <p id="secretText">Проходи задания, чтобы открывать секреты VIPERR 💜</p>
-
- <button id="secretButton" onclick="showSurprise()">
-
- Открыть сюрприз
-
- </button>
-
-</div>
-
-<footer>
-
- ✦ VIPERR ADVENT · MERRY CHRISTMAS ✦
-
-</footer>
 
 <div class="modal" id="modal">
 
- <div class="modal-box">
+<section class="panel">
 
-  <h2 id="modalTitle">SECRET ✦</h2>
+<button class="close" onclick="closeTask()">×</button>
 
-  <p id="modalText"></p>
+<div class="tag" id="kind"></div>
 
-  <button class="close" onclick="closeModal()">ЗАКРЫТЬ</button>
+<h2 id="heading"></h2>
 
- </div>
+<p class="question" id="brief"></p>
+
+<h3>Ⅰ. Испытание</h3>
+
+<p id="quiz"></p>
+
+<div class="options" id="options"></div>
+
+<button class="btn" onclick="checkQuiz()">Проверить</button>
+
+<div class="result" id="quizResult" hidden></div>
+
+<h3>Ⅱ. Письменная часть</h3>
+
+<p id="writePrompt"></p>
+
+<textarea id="answer" placeholder="Твой развёрнутый ответ..."></textarea>
+
+<button class="btn" onclick="saveAnswer()">Сохранить ответ</button>
+
+<button class="btn" onclick="completeDay()">Отметить день выполненным</button>
+
+<button class="btn secondary" onclick="closeTask()">Закрыть</button>
+
+<p class="small" id="saveStatus">
+
+Ответы сохраняются в этом браузере.
+
+</p>
+
+</section>
 
 </div>
 
 <script>
 
-const questions=[
+const tasks = [
 
-["Кто входит в дуэт VIPERR?",["Kai Angel и 9mice","Morgenshtern и Soda Luv","Aarne и Егор Крид"],0],
+["Архивариус","Дискографическая реконструкция","Выбери три утверждения, которые можешь подтвердить источниками.","Какие сведения обязательно нужно проверить, прежде чем утверждать, что релиз принадлежит артисту?",["Официальная страница релиза","Случайный комментарий","Кредиты и метаданные","Неподтверждённый слух"],[0,2],"Составь досье на один релиз: дата, исполнитель, тип релиза, трек-лист и минимум две ссылки на подтверждения."],
 
-["Как называется первый совместный альбом дуэта?",["HEAVY METAL","ORPHEUS","GOD SYSTEM"],0],
+["Хронология","Восстановление временной линии","Не угадывай даты. Используй проверяемую хронологию.","Какой источник лучше подходит для проверки даты выхода?",["Официальный анонс или карточка релиза","Фанатский комментарий без ссылки","Случайное видео","Личное предположение"],[0],"Восстанови хронологию пяти релизов Kai Angel и 9mice. Для каждого укажи точную дату, исполнителя и источник."],
 
-["Как называется сингл дуэта 2022 года?",["TRIVIAL","SPRAY","HELL"],0],
+["Фейковый архив","Поиск противоречий","Найди несоответствия в вымышленной карточке релиза.","Как поступить, если два источника указывают разные даты?",["Выбрать первую попавшуюся","Сравнить первичные источники и указать расхождение","Придумать среднюю дату","Игнорировать источники"],[1],"Придумай три ошибочных утверждения о дискографии, затем исправь каждое с доказательством и объясни, почему ошибка выглядит правдоподобно."],
 
-["Кто выпустил альбом ORPHEUS?",["Kai Angel","9mice","Оба"],1],
+["Слепое прослушивание","Анализ без названия","Прослушай выбранный трек, не глядя на название и обложку.","Что можно анализировать непосредственно по звучанию?",["Тембр и подачу вокала","Подтверждённую дату релиза","Авторство без кредитов","Историю записи без источника"],[0],"Опиши трек по вступлению, ритму, вокалу, переходам и финалу. Только после этого назови композицию и объясни, какие звуковые признаки помогли её узнать."],
 
-["Как называется альбом Kai Angel 2023 года?",["FAKE LOVE","9mm","ORPHEUS"],0],
+["Обложка как улика","Визуальная экспертиза","Разделяй наблюдение и интерпретацию.","Что является наблюдаемым фактом на обложке?",["На ней преобладает фиолетовый цвет","Она точно символизирует конкретное событие","Автор задумал только одну трактовку","Все фанатские теории верны"],[0],"Сравни две обложки: композиция, палитра, шрифты, символы. Отдельно выдели факты и собственные трактовки."],
 
-["Как называется альбом 9mice 2023 года?",["CHAINSAW","GOD SYSTEM","FAKE LOVE"],0],
+["Два почерка","Сравнительный музыкальный анализ","Сравни сольные работы двух артистов на конкретных примерах.","Какой способ сравнения наиболее содержателен?",["Только число просмотров","Вокал, структура, тембр, ритм и аранжировка","Только длина трека","Только цвет обложки"],[1],"Сравни по одной композиции Kai Angel и 9mice. Не менее 180 слов и минимум четыре конкретных наблюдения."],
 
-["В каком году вышел HEAVY METAL?",["2021","2023","2025"],1],
+["Трек-лист","Проверка последовательности","Порядок композиций — часть структуры альбома.","Где проверять последовательность треков?",["В карточке официального релиза","В комментариях","В случайном плейлисте","По памяти другого человека"],[0],"Восстанови полный трек-лист выбранного альбома по порядку. Укажи источник и отметь версии, бонус-треки или различия изданий, если они есть."],
 
-["Как называется альбом Kai Angel 2023 года?",["ANGEL MAY CRY","SOLOIST","9mm"],0],
+["Кредиты","Кто за что отвечает","Не приписывай людям работу без подтверждения.","Что подтверждает участие продюсера?",["Официальные кредиты","Похожее звучание","Фанатская догадка","Совпадение псевдонима"],[0],"Найди кредиты одной композиции: исполнители, авторы, продюсеры. Объясни разницу между артистом, автором текста и продюсером."],
 
-["Кто выпустил GOD SYSTEM?",["9mice","Kai Angel","Оба"],1],
+["Память фаната","Свободное воспроизведение","Здесь нельзя пользоваться подсказками до отправки ответа.","Какой ответ считается подтверждённым?",["Тот, который кажется знакомым","Тот, который можно сверить с источником","Самый популярный комментарий","Любой уверенный ответ"],[1],"Запиши по памяти 15 названий треков: по пять сольных работ каждого артиста и пять совместных. Затем проверь список и отметь ошибки."],
 
-["Как называется альбом 9mice 2025 года?",["9mm","FAKE LOVE","HEAVY METAL"],0],
+["Каталог","Классификация релизов","Раздели альбомы, EP и синглы — не смешивай форматы.","Что помогает отличить альбом от сингла?",["Формат и метаданные релиза","Только обложка","Количество лайков","Мнение слушателя"],[0],"Составь таблицу из десяти релизов с исполнителем, датой, форматом и трек-листом. Не включай неподтверждённые записи."],
 
-["Как называется альбом Kai Angel 2025 года?",["damage","ORPHEUS","CHAINSAW"],0],
+["Звуковая анатомия","Сравнение аранжировок","Слушай детали, а не только общее впечатление.","Что относится к музыкальной аранжировке?",["Распределение инструментальных партий","Дата публикации поста","Число подписчиков","Цвет фотографии"],[0],"Сравни два трека по басу, ударным, синтезаторам, пространству вокала и динамике. Приведи конкретные моменты по времени."],
 
-["Как называется релиз 9mice 2025 года?",["u+me / stranger","SOLOIST","GOD SYSTEM"],0],
+["Коллаборация","Карта участников","Проверь, кто именно указан в кредите.","Как корректно подтвердить фит?",["По официальным метаданным и релизу","По фанатскому эдиту","По похожему голосу","По неподтверждённой подписи"],[0],"Разбери три совместные композиции: участники, роли, различия в подаче. Для каждого факта приложи источник."],
 
-["Кто входит в VIPERR?",["Kai Angel и 9mice","Kai Angel и Aarne","9mice и ANIKV"],0],
+["Редактор энциклопедии","Исправление карточки","Ты отвечаешь за точность музыкального архива.","Что делать с фактом, для которого нет подтверждения?",["Пометить как неподтверждённый","Выдать за истину","Добавить выдуманную дату","Удалить контекст и оставить догадку"],[0],"Напиши справку о выбранном релизе объёмом 180–220 слов. Все даты, участники и названия должны быть проверяемыми."],
 
-["Как называется альбом Kai Angel?",["FAKE LOVE","ORPHEUS","9mm"],0],
+["Символы","Интерпретация визуального языка","Не путай собственную теорию с официальным объяснением.","Как представить личную трактовку символа?",["Как гипотезу с аргументами","Как подтверждённый факт","Как единственно возможный смысл","Как цитату артиста без источника"],[0],"Выбери три символа из клипа или обложки. Опиши наблюдение, свою гипотезу и альтернативное объяснение для каждого."],
 
-["Как называется альбом 9mice?",["CHAINSAW","damage","GOD SYSTEM"],0],
+["Архивная карточка","Метаданные релиза","Собери информацию в едином формате.","Какой набор полей наиболее полный?",["Дата, исполнители, формат, трек-лист, кредиты, источники","Только название","Только число просмотров","Только обложка"],[0],"Подготовь шесть архивных карточек релизов. Для каждой добавь прямую ссылку на источник и отметь, какие данные не удалось подтвердить."],
 
-["Кто выпустил SOLOIST?",["Kai Angel","9mice","Оба"],1],
+["Критик","Рецензия с аргументами","Оценивай конкретные решения, а не только впечатление.","Что делает рецензию убедительной?",["Примеры из музыки и аргументы","Только восторженные слова","Выдуманные факты","Оценка без объяснений"],[0],"Напиши рецензию на альбом 200–250 слов: концепция, звук, вокал, сильные и слабые стороны. Подкрепи минимум тремя примерами."],
 
-["Как называется совместный альбом 2024 года?",["Heavy Metal 2","ORPHEUS","9mm"],0],
+["Последовательность","Хронология с проверкой","Укажи даты и не смешивай анонс с релизом.","Что важно различать в хронологии?",["Дату анонса и дату выхода","Обложку и название","Число комментариев и лайков","Мнение и факт"],[0],"Составь временную линию пяти релизов. Отдельно отметь анонс, фактический выход и возможные переиздания."],
 
-["Как называется совместный трек с ANIKV?",["БЕГИ ОТ МЕНЯ","HELL","SPRAY"],0],
+["Охотник за источниками","Проверка спорных фактов","Сравни надёжность источников.","Какой источник обычно первичен?",["Официальная публикация артиста или лейбла","Пересказ без ссылки","Анонимный комментарий","Случайный фанатский список"],[0],"Найди три спорных факта о релизах. Для каждого приведи два источника, сравни их надёжность и вынеси осторожный вывод."],
 
-["Как называется трек с участием Егора Крида?",["HELL","TRIVIAL","SOLOIST"],0],
+["Теория","Построение гипотезы","Построй теорию, которую можно проверить.","Что отличает гипотезу от произвольной догадки?",["Наблюдения, аргументы и возможность проверки","Уверенный тон","Количество репостов","Отсутствие альтернатив"],[0],"Свяжи два релиза общей теорией. Приведи пять наблюдений, укажи слабые места гипотезы и предложи альтернативу."],
 
-["Как называется совместный трек декабря 2023 года?",["STAY WITH ME","damage","CHAINSAW"],0],
+["Полный трек-лист","Архивная точность","Не пропускай версии и бонус-треки.","Почему важно указывать издание альбома?",["Трек-листы разных изданий могут отличаться","Это не имеет значения никогда","Чтобы увеличить число треков","Чтобы заменить официальное название"],[0],"Восстанови трек-лист выбранного альбома по порядку. Укажи издание и сверку с надёжным каталогом."],
 
-["Кто выпустил ASPHALT?",["Kai Angel","9mice","Оба"],1],
+["Дебаты","Две стороны аргумента","Защити тезис и попробуй опровергнуть его.","Какой аргумент сильнее?",["Тот, который опирается на конкретные примеры","Тот, который громче","Тот, который повторяют чаще","Тот, где нет контраргументов"],[0],"Тема: «Совместные работы интереснее сольных». Напиши аргументы за и против, затем вынеси собственный вердикт. Не менее 200 слов."],
 
-["Кто выпустил ANGEL MAY CRY?",["Kai Angel","9mice","Оба"],0],
+["Арт-директор","Новая визуальная эра","Создай концепцию, не копируя существующие обложки.","Что создаёт целостную визуальную систему?",["Палитра, символы, композиция и связь с музыкой","Случайные картинки","Только дорогой шрифт","Максимум эффектов"],[0],"Придумай концепцию вымышленного релиза: название, 10 названий треков, описание обложки, палитра, символика и музыкальная идея."],
 
-["Сколько участников в дуэте VIPERR?",["2","3","4"],0],
+["Большое досье","Исследование одного релиза","Это мини-исследовательская работа.","Что обязательно отделять друг от друга?",["Подтверждённые факты и интерпретации","Источники и оформление","Заголовок и абзацы","Трек-лист и обложку"],[0],"Сделай досье на релиз: история выхода, участники, трек-лист, обложка, кредиты и критический разбор. Не менее 250 слов и три источника."],
 
-["Как называется совместный сингл Aarne, Kai Angel и 9mice?",["SPRAY","ORPHEUS","9mm"],0],
+["Слепая защита","Экзамен без вариантов","Обоснуй ответ, а не просто назови его.","Что лучше всего защищает вывод?",["Проверяемые данные и логика","Уверенность","Популярность мнения","Количество эмодзи"],[0],"Выбери один спорный факт о дискографии. Сформулируй тезис, приведи доказательства, контраргумент и итоговый вывод."],
 
-["Как называется их первый совместный альбом?",["HEAVY METAL","Heavy Metal 2","GOD SYSTEM"],0]
-
-];
-
-const surprises=[
-
- ["✦ SECRET 01","Ты нашла первый секрет! Продолжай исследовать мир VIPERR 💜"],
-
- ["✦ SECRET 02","Ты уже прошла 10 заданий. Твой уровень — VIPERR listener!"],
-
- ["✦ SECRET 03","15 дней позади. Ты настоящая легенда этого календаря."],
-
- ["✦ SECRET 04","Осталось совсем немного. Ещё чуть-чуть до финала!"],
-
- ["✦ FINAL SECRET","ТЫ ПРОШЛА ВСЕ 25 ДНЕЙ! Спасибо, что была частью VIPERR ADVENT. 💜"]
+["Финальный босс","VIPERR: полное досье","Финал объединяет исследование, анализ и творческую работу.","Что должно быть в сильном музыкальном исследовании?",["Точные факты, анализ, аргументы и источники","Только личные эмоции","Непроверенные слухи","Список названий без объяснений"],[0],"Напиши исследование на 250–300 слов о музыкальном пути Kai Angel и 9mice. Используй минимум восемь проверенных релизов, сравни звучание и приложи не менее трёх источников."]
 
 ];
 
-let done=[];
+const spots=[
 
-let selected=1;
+[14,70],[27,68],[13,36],[10,54],[40,47],
 
-let openedSecrets=[];
+[21,24],[36,29],[50,33],[5,48],[58,51],
 
-let musicOn=false;
+[46,59],[59,62],[40,74],[55,76],[68,70],
 
-let audioContext=null;
+[80,69],[70,88],[92,55],[74,57],[68,37],
 
-let musicTimer=null;
+[31,89],[45,90],[59,89],[82,39],[85,89]
 
-try{
+];
 
- done=JSON.parse(localStorage.getItem("viperrDone")||"[]");
+let current=0;
 
- openedSecrets=JSON.parse(localStorage.getItem("viperrSecrets")||"[]");
+let answers=JSON.parse(localStorage.getItem("vaAnswers")||"{}");
 
-}catch(e){
+let done=JSON.parse(localStorage.getItem("vaDone")||"[]");
 
- done=[];
+let score=Number(localStorage.getItem("vaScore")||0);
 
- openedSecrets=[];
+let quizPassed=JSON.parse(localStorage.getItem("vaQuiz")||"{}");
 
-}
+const map=document.getElementById("map");
 
-function save(){
+spots.forEach((p,i)=>{
 
- try{
+ const b=document.createElement("button");
 
-  localStorage.setItem("viperrDone",JSON.stringify(done));
+ b.className="door"+(i===8||i===17?" extra":"");
 
-  localStorage.setItem("viperrSecrets",JSON.stringify(openedSecrets));
+ if(i===8||i===17)b.textContent=String(i+1);
 
- }catch(e){}
+ b.style.left=p[0]+"%";
 
-}
+ b.style.top=p[1]+"%";
 
-function draw(){
+ b.setAttribute("aria-label","Дверь "+(i+1));
 
- const calendar=document.getElementById("calendar");
+ b.title="День "+(i+1);
 
- calendar.innerHTML="";
+ b.onclick=()=>openTask(i);
 
- for(let r=0;r<5;r++){
+ b.id="door"+i;
 
-  for(let c=0;c<5;c++){
+ map.appendChild(b);
 
-   let n=r%2===0?r*5+c+1:r*5+5-c;
+});
 
-   let b=document.createElement("button");
+function dayOpen(i){
 
-   b.className="day";
+ const now=new Date();
 
-   b.style.animationDelay=(n*.025)+"s";
-
-   if(done.includes(n))b.classList.add("done");
-
-   if(n===selected)b.classList.add("active");
-
-   b.textContent=n+(done.includes(n)?" ✓":"");
-
-   b.onclick=()=>openDay(n);
-
-   calendar.appendChild(b);
-
-  }
-
- }
-
- document.getElementById("progressText").textContent=
-
- done.length+" / 25 COMPLETED";
-
- document.getElementById("progressFill").style.width=
-
- (done.length/25*100)+"%";
-
- let available=Math.min(5,Math.floor(done.length/5));
-
- document.getElementById("secretButton").disabled=
-
- available===0||openedSecrets.length>=available;
-
- document.getElementById("secretText").textContent=
-
- available===0
-
- ?"Пройди 5 заданий, чтобы открыть первый секрет 💜"
-
- : "Открыто секретов: "+openedSecrets.length+" / "+available;
+ return now.getMonth()===11 && now.getDate()>=i+1;
 
 }
 
-function openDay(n){
+function openTask(i){
 
- selected=n;
+ if(!dayOpen(i)){
 
- const q=questions[n-1];
-
- document.getElementById("day").textContent="DAY "+n+" 🎁";
-
- document.getElementById("question").textContent=q[0];
-
- const result=document.getElementById("result");
-
- result.textContent=done.includes(n)?"Ты уже прошла этот день! 💜":"";
-
- const answers=document.getElementById("answers");
-
- answers.innerHTML="";
-
- q[1].forEach((v,i)=>{
-
-  let b=document.createElement("button");
-
-  b.className="choice";
-
-  b.textContent=["A. ","B. ","C. "][i]+v;
-
-  if(done.includes(n)){
-
-   b.disabled=true;
-
-   if(i===q[2])b.classList.add("correct");
-
-  }else{
-
-   b.onclick=()=>answer(i,q);
-
-  }
-
-  answers.appendChild(b);
-
- });
-
- draw();
-
- document.querySelector(".quiz").scrollIntoView({
-
-  behavior:"smooth",
-
-  block:"center"
-
- });
-
-}
-
-function answer(i,q){
-
- const buttons=document.querySelectorAll(".choice");
-
- if(i===q[2]){
-
-  buttons.forEach((b,j)=>{
-
-   b.disabled=true;
-
-   if(j===q[2])b.classList.add("correct");
-
-  });
-
-  if(!done.includes(selected)){
-
-   done.push(selected);
-
-  }
-
-  save();
-
-  document.getElementById("result").textContent=
-
-   "ПРАВИЛЬНО! ТЫ МОЛОДЕЦ 💜";
-
-  draw();
-
-  if(done.length===25){
-
-   setTimeout(()=>{
-
-    openModal("✦ VIPERR LEGEND ✦",
-
-    "ТЫ ПРОШЛА ВСЕ 25 ЗАДАНИЙ! ТЫ ЛЕГЕНДА VIPERR ADVENT 💜");
-
-   },500);
-
-  }
-
- }else{
-
-  buttons[i].classList.add("wrong");
-
-  document.getElementById("result").textContent=
-
-   "Не совсем! Попробуй ещё раз 🖤";
-
-  setTimeout(()=>{
-
-   buttons[i].classList.remove("wrong");
-
-  },700);
-
- }
-
-}
-
-function showSurprise(){
-
- let available=Math.min(5,Math.floor(done.length/5));
-
- let next=openedSecrets.length;
-
- if(available===0||next>=available){
-
-  openModal("✦ SECRET ROOM ✦",
-
-  "Секрет пока закрыт. Пройди ещё несколько заданий 💜");
+  alert("Эта дверь откроется "+(i+1)+" декабря.");
 
   return;
 
  }
 
- const secret=surprises[next];
+ current=i;
 
- openedSecrets.push(next);
+ const t=tasks[i];
 
- save();
+ document.getElementById("kind").textContent="ДЕНЬ "+(i+1)+" · "+t[0];
 
- draw();
+ document.getElementById("heading").textContent=t[1];
 
- openModal(secret[0],secret[1]);
+ document.getElementById("brief").textContent=t[2];
 
-}
+ document.getElementById("quiz").textContent=t[3];
 
-function openModal(title,message){
+ document.getElementById("options").innerHTML="";
 
- document.getElementById("modalTitle").textContent=title;
+ t[4].forEach((v,j)=>{
 
- document.getElementById("modalText").textContent=message;
+  let l=document.createElement("label");
 
- document.getElementById("modal").classList.add("show");
+  let inp=document.createElement("input");
 
-}
+  inp.type="checkbox";
 
-function closeModal(){
+  inp.name="q";
 
- document.getElementById("modal").classList.remove("show");
+  inp.value=j;
 
-}
+  inp.checked=!!(quizPassed[i]&&quizPassed[i].includes(j));
 
-// ПАДАЮЩИЙ СНЕГ
+  l.append(inp,document.createTextNode(" "+v));
 
-function makeSnow(){
+  document.getElementById("options").append(l);
 
- const snow=document.createElement("div");
+ });
 
- snow.className="snow";
+ document.getElementById("writePrompt").textContent=t[6];
 
- snow.textContent=["❄","✧","·","❅"][Math.floor(Math.random()*4)];
+ document.getElementById("answer").value=answers[i]||"";
 
- snow.style.left=Math.random()*100+"vw";
+ document.getElementById("quizResult").hidden=true;
 
- snow.style.fontSize=(8+Math.random()*15)+"px";
+ document.getElementById("saveStatus").textContent=
 
- snow.style.opacity=.3+Math.random()*.7;
+  done.includes(i)?"Этот день уже отмечен выполненным.":"Ответы сохраняются в браузере.";
 
- const duration=4+Math.random()*6;
-
- snow.style.animationDuration=duration+"s";
-
- document.body.appendChild(snow);
-
- setTimeout(()=>snow.remove(),duration*1000);
+ document.getElementById("modal").style.display="block";
 
 }
 
-setInterval(makeSnow,180);
+function checkQuiz(){
 
-// ОРИГИНАЛЬНАЯ СИНТЕЗИРОВАННАЯ МУЗЫКА
+ const selected=[...document.querySelectorAll('input[name="q"]:checked')]
 
-const notes=[196,246.94,293.66,246.94,174.61,220,261.63,220];
+  .map(x=>+x.value).sort((a,b)=>a-b);
 
-let noteIndex=0;
+ const correct=[...tasks[current][5]].sort((a,b)=>a-b);
 
-function playNote(){
+ const ok=selected.length===correct.length&&selected.every((v,i)=>v===correct[i]);
 
- if(!audioContext||!musicOn)return;
+ const r=document.getElementById("quizResult");
 
- const osc=audioContext.createOscillator();
+ r.hidden=false;
 
- const gain=audioContext.createGain();
+ r.textContent=ok?"Верно! +2 балла.":"Пока неверно. Проверь выбор и попробуй ещё раз.";
 
- osc.type="sine";
+ if(ok&&!quizPassed[current]){
 
- osc.frequency.value=notes[noteIndex%notes.length];
+  quizPassed[current]=correct;
 
- gain.gain.setValueAtTime(.0001,audioContext.currentTime);
+  score+=2;
 
- gain.gain.exponentialRampToValueAtTime(.045,audioContext.currentTime+.3);
+  localStorage.setItem("vaQuiz",JSON.stringify(quizPassed));
 
- gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+1.5);
+  localStorage.setItem("vaScore",score);
 
- osc.connect(gain);
-
- gain.connect(audioContext.destination);
-
- osc.start();
-
- osc.stop(audioContext.currentTime+1.6);
-
- noteIndex++;
-
-}
-
-async function toggleMusic(){
-
- const button=document.getElementById("musicButton");
-
- if(!musicOn){
-
-  try{
-
-   const AudioCtx=window.AudioContext||window.webkitAudioContext;
-
-   if(!AudioCtx){
-
-    button.textContent="Музыка недоступна";
-
-    return;
-
-   }
-
-   if(!audioContext)audioContext=new AudioCtx();
-
-   await audioContext.resume();
-
-   musicOn=true;
-
-   button.textContent="♫ Выключить музыку";
-
-   playNote();
-
-   musicTimer=setInterval(playNote,1700);
-
-  }catch(e){
-
-   button.textContent="Не удалось включить музыку";
-
-  }
-
- }else{
-
-  musicOn=false;
-
-  clearInterval(musicTimer);
-
-  if(audioContext)await audioContext.suspend();
-
-  button.textContent="♫ Включить музыку";
+  update();
 
  }
 
 }
 
-// ЗАПУСК
+function saveAnswer(){
 
-draw();
+ let v=document.getElementById("answer").value.trim();
 
-openDay(1);
+ if(!v){
+
+  document.getElementById("saveStatus").textContent="Сначала напиши ответ.";
+
+  return;
+
+ }
+
+ answers[current]=v;
+
+ localStorage.setItem("vaAnswers",JSON.stringify(answers));
+
+ document.getElementById("saveStatus").textContent="Ответ сохранён на этом устройстве.";
+
+}
+
+function completeDay(){
+
+ if(!answers[current]||!answers[current].trim()){
+
+  document.getElementById("saveStatus").textContent="Сначала напиши и сохрани письменный ответ.";
+
+  return;
+
+ }
+
+ if(!done.includes(current)){
+
+  done.push(current);
+
+  score+=3;
+
+  localStorage.setItem("vaDone",JSON.stringify(done));
+
+  localStorage.setItem("vaScore",score);
+
+ }
+
+ update();
+
+ document.getElementById("saveStatus").textContent="День отмечен выполненным! +3 балла за письменную часть.";
+
+}
+
+function update(){
+
+ document.getElementById("progress").textContent=done.length;
+
+ document.getElementById("score").textContent=score;
+
+ done.forEach(i=>document.getElementById("door"+i)?.classList.add("done"));
+
+}
+
+function closeTask(){
+
+ document.getElementById("modal").style.display="none";
+
+}
+
+document.getElementById("modal").addEventListener("click",e=>{
+
+ if(e.target.id==="modal")closeTask();
+
+});
+
+setInterval(()=>{
+
+ let s=document.createElement("span");
+
+ s.className="snow";
+
+ s.textContent=Math.random()>.5?"❄":"✧";
+
+ s.style.left=Math.random()*100+"vw";
+
+ s.style.fontSize=(10+Math.random()*12)+"px";
+
+ s.style.animationDuration=(5+Math.random()*7)+"s";
+
+ document.body.appendChild(s);
+
+ setTimeout(()=>s.remove(),12000);
+
+},350);
+
+update();
 
 </script>
 
 </body>
 
 </html>
-
