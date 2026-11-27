@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 
 <html lang="ru">
@@ -10,7 +8,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>VIPERR ADVENT</title>
+<title>VIPERR ADVENT | DARK EDITION</title>
 
 <style>
 
@@ -18,67 +16,491 @@
 
 body{
 
- margin:0;padding:20px;
+ margin:0;
 
- background:#130d20;color:white;
+ min-height:100vh;
 
- font-family:Arial,sans-serif;text-align:center;
+ padding:20px;
+
+ overflow-x:hidden;
+
+ background:
+
+ radial-gradient(ellipse at top,#301447 0%,#130b1b 45%,#08070c 100%);
+
+ color:#fff;
+
+ font-family:Arial,sans-serif;
+
+ text-align:center;
 
 }
 
-h1{font-size:48px;letter-spacing:8px;margin:20px 0 0}
+body:before{
 
-h2{color:#dfc4ff;letter-spacing:4px}
+ content:"";
 
-p{color:#c7b4d9}
+ position:fixed;
+
+ inset:0;
+
+ pointer-events:none;
+
+ background:radial-gradient(circle at center,transparent 30%,#0008 100%);
+
+ z-index:-1;
+
+}
+
+header{padding:30px 0 10px}
+
+h1{
+
+ font-size:clamp(38px,10vw,65px);
+
+ letter-spacing:12px;
+
+ margin:10px 0;
+
+ text-shadow:0 0 15px #b64cff,0 0 40px #8627b5;
+
+ animation:glow 3s infinite alternate;
+
+}
+
+h2{
+
+ color:#d7a2ff;
+
+ letter-spacing:4px;
+
+}
+
+p{color:#c8b7d4;line-height:1.6}
+
+@keyframes glow{
+
+ from{text-shadow:0 0 10px #8a35bd}
+
+ to{text-shadow:0 0 25px #c46aff,0 0 55px #8a35bd}
+
+}
+
+.subtitle{
+
+ font-size:12px;
+
+ letter-spacing:4px;
+
+ color:#a987bd;
+
+}
+
+.controls{
+
+ display:flex;
+
+ justify-content:center;
+
+ flex-wrap:wrap;
+
+ gap:10px;
+
+ margin:20px auto;
+
+}
+
+.control{
+
+ background:#24152f;
+
+ border:1px solid #8846aa;
+
+ color:white;
+
+ padding:12px 17px;
+
+ border-radius:30px;
+
+ cursor:pointer;
+
+ transition:.3s;
+
+}
+
+.control:hover{
+
+ background:#74369a;
+
+ box-shadow:0 0 20px #a44ad5;
+
+ transform:scale(1.05);
+
+}
+
+.progress{
+
+ max-width:500px;
+
+ margin:20px auto;
+
+ color:#d9b2f3;
+
+ font-size:13px;
+
+ letter-spacing:2px;
+
+}
+
+.progress-line{
+
+ height:7px;
+
+ background:#281932;
+
+ border-radius:20px;
+
+ margin-top:10px;
+
+ overflow:hidden;
+
+}
+
+.progress-fill{
+
+ height:100%;
+
+ width:0%;
+
+ background:linear-gradient(90deg,#7525a0,#d18bff);
+
+ transition:.5s;
+
+ box-shadow:0 0 15px #c05cff;
+
+}
 
 .calendar{
 
- max-width:500px;margin:25px auto;
+ max-width:500px;
 
- display:grid;grid-template-columns:repeat(5,1fr);gap:10px;
+ margin:25px auto;
+
+ display:grid;
+
+ grid-template-columns:repeat(5,1fr);
+
+ gap:10px;
 
 }
 
 .day{
 
- aspect-ratio:1;border:1px solid #765596;
+ aspect-ratio:1;
 
- border-radius:13px;background:#332342;
+ min-width:0;
 
- color:white;font-size:25px;cursor:pointer;
+ border:1px solid #75418e;
+
+ border-radius:15px;
+
+ background:linear-gradient(145deg,#382044,#170f20);
+
+ color:white;
+
+ font-size:clamp(18px,5vw,25px);
+
+ cursor:pointer;
+
+ box-shadow:0 5px 15px #0006;
+
+ transition:transform .25s,background .25s,box-shadow .25s;
+
+ animation:appear .5s both;
 
 }
 
-.day:disabled{opacity:.35}
+.day:hover{
 
-.day.done{background:#31503e}
+ transform:translateY(-5px) scale(1.06);
 
-.day.active{background:#8155a8}
+ background:#59306e;
+
+ box-shadow:0 0 22px #a34acb;
+
+}
+
+.day.active{
+
+ background:linear-gradient(145deg,#a44bd1,#572078);
+
+ box-shadow:0 0 20px #bd64e8;
+
+}
+
+.day.done{
+
+ background:linear-gradient(145deg,#31533f,#192c24);
+
+ border-color:#70bb88;
+
+}
+
+@keyframes appear{
+
+ from{opacity:0;transform:translateY(15px)}
+
+ to{opacity:1;transform:translateY(0)}
+
+}
 
 .quiz{
 
- max-width:500px;margin:25px auto;
+ max-width:500px;
 
- padding:22px;background:#211630;border-radius:20px;
+ margin:30px auto;
+
+ padding:25px 20px;
+
+ background:linear-gradient(145deg,#25152f,#130d1c);
+
+ border:1px solid #63367b;
+
+ border-radius:22px;
+
+ box-shadow:0 0 30px #0008,0 0 20px #64218b33;
+
+ animation:appear .4s;
+
+}
+
+#question{
+
+ font-size:18px;
+
+ color:white;
+
+ min-height:45px;
 
 }
 
 .choice{
 
- display:block;width:100%;padding:14px;margin:9px 0;
+ display:block;
 
- background:#332342;border:1px solid #765596;
+ width:100%;
 
- color:white;border-radius:10px;text-align:left;
+ padding:15px;
+
+ margin:10px 0;
+
+ background:#33213f;
+
+ border:1px solid #80509b;
+
+ color:white;
+
+ border-radius:12px;
+
+ text-align:left;
 
  font-size:15px;
 
+ cursor:pointer;
+
+ transition:.25s;
+
 }
 
-.choice.correct{background:#245239}
+.choice:hover:not(:disabled){
 
-.choice.wrong{background:#642d42}
+ background:#70418b;
+
+ transform:translateX(5px);
+
+}
+
+.choice.correct{
+
+ background:#245239;
+
+ border-color:#74d995;
+
+}
+
+.choice.wrong{
+
+ background:#642d42;
+
+ border-color:#ff779b;
+
+}
+
+.choice:disabled{cursor:default;opacity:.85}
+
+#result{
+
+ min-height:25px;
+
+ font-weight:bold;
+
+ color:#e4b7ff;
+
+}
+
+.secret{
+
+ max-width:500px;
+
+ margin:20px auto;
+
+ padding:20px;
+
+ border:1px dashed #a85bd0;
+
+ border-radius:18px;
+
+ background:#21132c;
+
+}
+
+.secret button{
+
+ background:linear-gradient(120deg,#67268b,#a64bca);
+
+ border:0;
+
+ border-radius:12px;
+
+ padding:13px 20px;
+
+ color:white;
+
+ font-size:15px;
+
+ cursor:pointer;
+
+ box-shadow:0 0 20px #9635bc66;
+
+}
+
+.secret button:disabled{
+
+ opacity:.35;
+
+ cursor:not-allowed;
+
+}
+
+footer{
+
+ margin:50px 0 20px;
+
+ color:#896d9e;
+
+ font-size:12px;
+
+ letter-spacing:4px;
+
+}
+
+.snow{
+
+ position:fixed;
+
+ top:-15px;
+
+ z-index:10;
+
+ pointer-events:none;
+
+ color:white;
+
+ text-shadow:0 0 8px #fff,0 0 15px #c68cff;
+
+ animation:fall linear forwards;
+
+}
+
+@keyframes fall{
+
+ to{transform:translateY(110vh) rotate(360deg);opacity:0}
+
+}
+
+.modal{
+
+ position:fixed;
+
+ inset:0;
+
+ z-index:20;
+
+ display:none;
+
+ align-items:center;
+
+ justify-content:center;
+
+ padding:20px;
+
+ background:#08050ddd;
+
+}
+
+.modal.show{display:flex}
+
+.modal-box{
+
+ width:100%;
+
+ max-width:360px;
+
+ padding:30px 20px;
+
+ background:linear-gradient(145deg,#3b2050,#140c1c);
+
+ border:1px solid #b36bda;
+
+ border-radius:22px;
+
+ box-shadow:0 0 40px #9b42c9;
+
+ animation:appear .4s;
+
+}
+
+.modal-box h2{font-size:25px}
+
+.close{
+
+ margin-top:15px;
+
+ padding:12px 25px;
+
+ background:#713795;
+
+ color:white;
+
+ border:0;
+
+ border-radius:12px;
+
+ cursor:pointer;
+
+}
+
+@media(max-width:400px){
+
+ body{padding:12px}
+
+ .calendar{gap:7px}
+
+ .day{border-radius:11px}
+
+ .quiz{padding:20px 14px}
+
+}
 
 </style>
 
@@ -86,31 +508,95 @@ p{color:#c7b4d9}
 
 <body>
 
-<h1>VIPERR</h1>
+<header>
 
-<h2>ADVENT ❄</h2>
+ <div class="subtitle">WELCOME TO THE WORLD OF</div>
 
-<p>Новогодний календарь для слушателей VIPERR 💜</p>
+ <h1>VIPERR</h1>
 
-<h2>25 DAYS · 25 QUESTIONS</h2>
+ <h2>ADVENT ❄</h2>
 
-<div id="progress"></div>
+ <p>25 DAYS · 25 QUESTIONS · ONE UNIVERSE</p>
+
+ <div class="subtitle">DARK EDITION · 2026</div>
+
+</header>
+
+<div class="controls">
+
+ <button class="control" id="musicButton" onclick="toggleMusic()">
+
+ ♫ Включить музыку
+
+ </button>
+
+ <button class="control" onclick="showSurprise()">
+
+ ✦ Сюрприз
+
+ </button>
+
+</div>
+
+<div class="progress">
+
+ <span id="progressText">0 / 25 COMPLETED</span>
+
+ <div class="progress-line">
+
+  <div class="progress-fill" id="progressFill"></div>
+
+ </div>
+
+</div>
 
 <div class="calendar" id="calendar"></div>
 
 <div class="quiz">
 
-<h2 id="day">DAY 1 🎁</h2>
+ <h2 id="day">DAY 1 🎁</h2>
 
-<p id="question"></p>
+ <p id="question">Выбери окошко календаря</p>
 
-<div id="answers"></div>
+ <div id="answers"></div>
 
-<p id="result"></p>
+ <p id="result"></p>
 
 </div>
 
-<p>✦ MERRY CHRISTMAS ✦</p>
+<div class="secret">
+
+ <h2>✦ SECRET ROOM ✦</h2>
+
+ <p id="secretText">Проходи задания, чтобы открывать секреты VIPERR 💜</p>
+
+ <button id="secretButton" onclick="showSurprise()">
+
+ Открыть сюрприз
+
+ </button>
+
+</div>
+
+<footer>
+
+ ✦ VIPERR ADVENT · MERRY CHRISTMAS ✦
+
+</footer>
+
+<div class="modal" id="modal">
+
+ <div class="modal-box">
+
+  <h2 id="modalTitle">SECRET ✦</h2>
+
+  <p id="modalText"></p>
+
+  <button class="close" onclick="closeModal()">ЗАКРЫТЬ</button>
+
+ </div>
+
+</div>
 
 <script>
 
@@ -168,91 +654,387 @@ const questions=[
 
 ];
 
-let done=JSON.parse(localStorage.getItem("viperrDone")||"[]");
+const surprises=[
+
+ ["✦ SECRET 01","Ты нашла первый секрет! Продолжай исследовать мир VIPERR 💜"],
+
+ ["✦ SECRET 02","Ты уже прошла 10 заданий. Твой уровень — VIPERR listener!"],
+
+ ["✦ SECRET 03","15 дней позади. Ты настоящая легенда этого календаря."],
+
+ ["✦ SECRET 04","Осталось совсем немного. Ещё чуть-чуть до финала!"],
+
+ ["✦ FINAL SECRET","ТЫ ПРОШЛА ВСЕ 25 ДНЕЙ! Спасибо, что была частью VIPERR ADVENT. 💜"]
+
+];
+
+let done=[];
 
 let selected=1;
 
-function unlocked(n){return true}
+let openedSecrets=[];
+
+let musicOn=false;
+
+let audioContext=null;
+
+let musicTimer=null;
+
+try{
+
+ done=JSON.parse(localStorage.getItem("viperrDone")||"[]");
+
+ openedSecrets=JSON.parse(localStorage.getItem("viperrSecrets")||"[]");
+
+}catch(e){
+
+ done=[];
+
+ openedSecrets=[];
+
+}
+
+function save(){
+
+ try{
+
+  localStorage.setItem("viperrDone",JSON.stringify(done));
+
+  localStorage.setItem("viperrSecrets",JSON.stringify(openedSecrets));
+
+ }catch(e){}
+
+}
 
 function draw(){
 
- let g=document.getElementById("calendar");g.innerHTML="";
+ const calendar=document.getElementById("calendar");
 
- for(let r=0;r<5;r++)for(let c=0;c<5;c++){
+ calendar.innerHTML="";
 
- let n=r%2===0?r*5+c+1:r*5+5-c;
+ for(let r=0;r<5;r++){
 
- let b=document.createElement("button");
+  for(let c=0;c<5;c++){
 
- b.className="day"+(done.includes(n)?" done":"")+(n===selected?" active":"");
+   let n=r%2===0?r*5+c+1:r*5+5-c;
 
- b.textContent=n+(done.includes(n)?" ✓":"");
+   let b=document.createElement("button");
 
- b.disabled=!unlocked(n);
+   b.className="day";
 
- b.onclick=()=>openDay(n);g.appendChild(b);
+   b.style.animationDelay=(n*.025)+"s";
+
+   if(done.includes(n))b.classList.add("done");
+
+   if(n===selected)b.classList.add("active");
+
+   b.textContent=n+(done.includes(n)?" ✓":"");
+
+   b.onclick=()=>openDay(n);
+
+   calendar.appendChild(b);
+
+  }
 
  }
 
- document.getElementById("progress").textContent=done.length+" / 25 пройдено";
+ document.getElementById("progressText").textContent=
+
+ done.length+" / 25 COMPLETED";
+
+ document.getElementById("progressFill").style.width=
+
+ (done.length/25*100)+"%";
+
+ let available=Math.min(5,Math.floor(done.length/5));
+
+ document.getElementById("secretButton").disabled=
+
+ available===0||openedSecrets.length>=available;
+
+ document.getElementById("secretText").textContent=
+
+ available===0
+
+ ?"Пройди 5 заданий, чтобы открыть первый секрет 💜"
+
+ : "Открыто секретов: "+openedSecrets.length+" / "+available;
 
 }
 
 function openDay(n){
 
- selected=n;let q=questions[n-1];
+ selected=n;
+
+ const q=questions[n-1];
 
  document.getElementById("day").textContent="DAY "+n+" 🎁";
 
  document.getElementById("question").textContent=q[0];
 
- document.getElementById("result").textContent="";
+ const result=document.getElementById("result");
 
- let a=document.getElementById("answers");a.innerHTML="";
+ result.textContent=done.includes(n)?"Ты уже прошла этот день! 💜":"";
+
+ const answers=document.getElementById("answers");
+
+ answers.innerHTML="";
 
  q[1].forEach((v,i)=>{
 
- let b=document.createElement("button");b.className="choice";
+  let b=document.createElement("button");
 
- b.textContent=["A. ","B. ","C. "][i]+v;
+  b.className="choice";
 
- b.disabled=done.includes(n);
+  b.textContent=["A. ","B. ","C. "][i]+v;
 
- b.onclick=()=>answer(i,q);a.appendChild(b);
+  if(done.includes(n)){
+
+   b.disabled=true;
+
+   if(i===q[2])b.classList.add("correct");
+
+  }else{
+
+   b.onclick=()=>answer(i,q);
+
+  }
+
+  answers.appendChild(b);
 
  });
 
  draw();
+
+ document.querySelector(".quiz").scrollIntoView({
+
+  behavior:"smooth",
+
+  block:"center"
+
+ });
 
 }
 
 function answer(i,q){
 
- let buttons=document.querySelectorAll(".choice");
-
- buttons.forEach((b,j)=>{
-
- b.disabled=true;
-
- if(j===q[2])b.classList.add("correct");
-
- else if(j===i)b.classList.add("wrong");
-
- });
+ const buttons=document.querySelectorAll(".choice");
 
  if(i===q[2]){
 
- if(!done.includes(selected))done.push(selected);
+  buttons.forEach((b,j)=>{
 
- localStorage.setItem("viperrDone",JSON.stringify(done));
+   b.disabled=true;
 
- document.getElementById("result").textContent="Правильно! 💜";
+   if(j===q[2])b.classList.add("correct");
 
- }else document.getElementById("result").textContent="Попробуй ещё раз в следующий раз!";
+  });
+
+  if(!done.includes(selected)){
+
+   done.push(selected);
+
+  }
+
+  save();
+
+  document.getElementById("result").textContent=
+
+   "ПРАВИЛЬНО! ТЫ МОЛОДЕЦ 💜";
+
+  draw();
+
+  if(done.length===25){
+
+   setTimeout(()=>{
+
+    openModal("✦ VIPERR LEGEND ✦",
+
+    "ТЫ ПРОШЛА ВСЕ 25 ЗАДАНИЙ! ТЫ ЛЕГЕНДА VIPERR ADVENT 💜");
+
+   },500);
+
+  }
+
+ }else{
+
+  buttons[i].classList.add("wrong");
+
+  document.getElementById("result").textContent=
+
+   "Не совсем! Попробуй ещё раз 🖤";
+
+  setTimeout(()=>{
+
+   buttons[i].classList.remove("wrong");
+
+  },700);
+
+ }
+
+}
+
+function showSurprise(){
+
+ let available=Math.min(5,Math.floor(done.length/5));
+
+ let next=openedSecrets.length;
+
+ if(available===0||next>=available){
+
+  openModal("✦ SECRET ROOM ✦",
+
+  "Секрет пока закрыт. Пройди ещё несколько заданий 💜");
+
+  return;
+
+ }
+
+ const secret=surprises[next];
+
+ openedSecrets.push(next);
+
+ save();
 
  draw();
 
+ openModal(secret[0],secret[1]);
+
 }
+
+function openModal(title,message){
+
+ document.getElementById("modalTitle").textContent=title;
+
+ document.getElementById("modalText").textContent=message;
+
+ document.getElementById("modal").classList.add("show");
+
+}
+
+function closeModal(){
+
+ document.getElementById("modal").classList.remove("show");
+
+}
+
+// ПАДАЮЩИЙ СНЕГ
+
+function makeSnow(){
+
+ const snow=document.createElement("div");
+
+ snow.className="snow";
+
+ snow.textContent=["❄","✧","·","❅"][Math.floor(Math.random()*4)];
+
+ snow.style.left=Math.random()*100+"vw";
+
+ snow.style.fontSize=(8+Math.random()*15)+"px";
+
+ snow.style.opacity=.3+Math.random()*.7;
+
+ const duration=4+Math.random()*6;
+
+ snow.style.animationDuration=duration+"s";
+
+ document.body.appendChild(snow);
+
+ setTimeout(()=>snow.remove(),duration*1000);
+
+}
+
+setInterval(makeSnow,180);
+
+// ОРИГИНАЛЬНАЯ СИНТЕЗИРОВАННАЯ МУЗЫКА
+
+const notes=[196,246.94,293.66,246.94,174.61,220,261.63,220];
+
+let noteIndex=0;
+
+function playNote(){
+
+ if(!audioContext||!musicOn)return;
+
+ const osc=audioContext.createOscillator();
+
+ const gain=audioContext.createGain();
+
+ osc.type="sine";
+
+ osc.frequency.value=notes[noteIndex%notes.length];
+
+ gain.gain.setValueAtTime(.0001,audioContext.currentTime);
+
+ gain.gain.exponentialRampToValueAtTime(.045,audioContext.currentTime+.3);
+
+ gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+1.5);
+
+ osc.connect(gain);
+
+ gain.connect(audioContext.destination);
+
+ osc.start();
+
+ osc.stop(audioContext.currentTime+1.6);
+
+ noteIndex++;
+
+}
+
+async function toggleMusic(){
+
+ const button=document.getElementById("musicButton");
+
+ if(!musicOn){
+
+  try{
+
+   const AudioCtx=window.AudioContext||window.webkitAudioContext;
+
+   if(!AudioCtx){
+
+    button.textContent="Музыка недоступна";
+
+    return;
+
+   }
+
+   if(!audioContext)audioContext=new AudioCtx();
+
+   await audioContext.resume();
+
+   musicOn=true;
+
+   button.textContent="♫ Выключить музыку";
+
+   playNote();
+
+   musicTimer=setInterval(playNote,1700);
+
+  }catch(e){
+
+   button.textContent="Не удалось включить музыку";
+
+  }
+
+ }else{
+
+  musicOn=false;
+
+  clearInterval(musicTimer);
+
+  if(audioContext)await audioContext.suspend();
+
+  button.textContent="♫ Включить музыку";
+
+ }
+
+}
+
+// ЗАПУСК
+
+draw();
 
 openDay(1);
 
@@ -261,3 +1043,4 @@ openDay(1);
 </body>
 
 </html>
+
